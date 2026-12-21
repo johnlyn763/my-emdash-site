@@ -94,6 +94,9 @@ const today = new Date().toLocaleDateString("en-US", {
 		<Font cssVariable="--font-mono" />
 		<title>{fullTitle}</title>
 		<EmDashHead page={pageCtx} />
+		<link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
+		<link rel="icon" href="/favicon-32x32.png" type="image/png" sizes="32x32" />
+		<link rel="apple-touch-icon" href="/apple-touch-icon.png" sizes="180x180" />
 		<script is:inline>
 			// Apply theme immediately to prevent flash
 			(function () {
@@ -117,10 +120,15 @@ const today = new Date().toLocaleDateString("en-US", {
 			</div>
 			<div class="masthead">
 				<a href="/" class="masthead-title">
-					{siteLogo
-						? <img src={siteLogo.url} alt={siteLogo.alt || siteTitle} class="site-logo-img" />
-						: siteTitle
-					}
+					<img
+						src="/favicon.svg"
+						alt=""
+						width="128"
+						height="128"
+						class="masthead-emblem"
+						aria-hidden="true"
+					/>
+					<span class="masthead-name">{siteTitle}</span>
 				</a>
 				{siteTagline && <p class="masthead-tagline">{siteTagline}</p>}
 			</div>
@@ -626,24 +634,32 @@ const today = new Date().toLocaleDateString("en-US", {
 			}
 
 			.masthead-title {
-				display: inline-block;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				gap: 0.22em;
 				font-family: var(--font-headline);
 				font-size: clamp(var(--font-size-4xl), 6vw, var(--font-size-5xl));
 				font-weight: 900;
 				color: var(--color-text);
 				text-decoration: none;
 				letter-spacing: var(--tracking-tight);
+				line-height: var(--leading-tight);
 			}
 
 			.masthead-title:hover {
 				color: var(--color-text);
 			}
 
-			.site-logo-img {
-				height: 56px;
-				width: auto;
+			.masthead-emblem {
+				width: 0.95em;
+				height: 0.95em;
+				flex-shrink: 0;
 				display: block;
-				margin: 0 auto;
+			}
+
+			.masthead-name {
+				display: block;
 			}
 
 			.masthead-tagline {
@@ -996,6 +1012,10 @@ const today = new Date().toLocaleDateString("en-US", {
 
 				.masthead {
 					padding: var(--spacing-6) var(--spacing-4) var(--spacing-4);
+				}
+
+				.masthead-title {
+					font-size: clamp(1.75rem, 9vw, var(--font-size-4xl));
 				}
 
 				.nav {
